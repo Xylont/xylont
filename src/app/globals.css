@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* ── Light mode (default) ─────────────────────────────── */
+:root {
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafc;
+  --color-text-primary: #0f172a;
+  --color-text-muted: #64748b;
+  --color-accent: #7c3aed; /* Deep violet — techy, premium */
+  --color-accent-hover: #6d28d9;
+  --color-border: #e2e8f0;
+  --color-card-bg: #ffffff;
+  --color-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Dark mode (.dark class or prefers-color-scheme) ──── */
+.dark {
+  --color-bg-primary: #0b0f19;
+  --color-bg-secondary: #131927;
+  --color-text-primary: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-accent: #a78bfa;
+  --color-accent-hover: #c4b5fd;
+  --color-border: #1e293b;
+  --color-card-bg: #1a1f2e;
+  --color-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --color-bg-primary: #0b0f19;
+    --color-bg-secondary: #131927;
+    --color-text-primary: #f1f5f9;
+    --color-text-muted: #94a3b8;
+    --color-accent: #a78bfa;
+    --color-accent-hover: #c4b5fd;
+    --color-border: #1e293b;
+    --color-card-bg: #1a1f2e;
+    --color-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ── Theme tokens ─────────────────────────────────────── */
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-background: var(--color-bg-primary);
+  --color-foreground: var(--color-text-primary);
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
