@@ -1,3 +1,5 @@
+import { LoginForm } from "@/components/auth/login-form";
+
 export default function LoginPage() {
   return (
     <div>
@@ -7,7 +9,9 @@ export default function LoginPage() {
       <p className="mt-2 text-[var(--color-text-muted)]">
         Sign in to your Xylont account.
       </p>
-      {/* LoginForm component will go here */}
+      <div className="mt-6">
+        <LoginForm />
+      </div>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { SignupForm } from "@/components/auth/signup-form";
+
 export default function SignupPage() {
   return (
     <div>
@@ -7,7 +9,9 @@ export default function SignupPage() {
       <p className="mt-2 text-[var(--color-text-muted)]">
         Join the Xylont early access programme.
       </p>
-      {/* SignupForm component will go here */}
+      <div className="mt-6">
+        <SignupForm />
+      </div>
     </div>
   );
 }
