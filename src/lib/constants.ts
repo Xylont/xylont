@@ -13,12 +13,6 @@ export const NAV_LINKS = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
-  dashboard: [
-    { label: "Admin Home", href: "/admin" },
-    { label: "Waitlist", href: "/admin/waitlist" },
-    { label: "Users", href: "/admin/users" },
-    { label: "Settings", href: "/settings" },
-  ],
 } as const;
 
 export const WAITLIST_STATUS = {
