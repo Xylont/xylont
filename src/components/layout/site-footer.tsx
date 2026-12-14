@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { NAV_LINKS, SITE } from "@/lib/constants";
-import { LogoMark } from "@/components/layout/logo";
 
 export function SiteFooter() {
   return (
@@ -9,7 +8,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <p className="flex items-center gap-2 text-base font-semibold text-[var(--color-text-primary)]">
-              <LogoMark />
+              <img src="/svg/logo-mark.svg" alt={SITE.name} className="h-6 w-6" />
               {SITE.name}
             </p>
             <p className="mt-3 max-w-xs">{SITE.tagline}.</p>

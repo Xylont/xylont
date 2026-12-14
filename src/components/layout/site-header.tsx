@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
-import { LogoMark } from "@/components/layout/logo";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
 export function SiteHeader() {
@@ -13,7 +12,7 @@ export function SiteHeader() {
           aria-label={SITE.name}
           className="flex items-center gap-2 text-lg font-semibold tracking-tight text-[var(--color-text-primary)]"
         >
-          <LogoMark />
+          <img src="/svg/logo-mark.svg" alt={SITE.name} className="h-8 w-8" />
           {SITE.name}
         </Link>
         <nav
