@@ -67,7 +67,9 @@ xylont/
 │  │  │
 │  │  ├─ (marketing)/                  # Public pages (no auth)
 │  │  │  ├─ layout.tsx                 # SiteHeader + SiteFooter shell
-│  │  │  ├─ about/ · platform/ · waitlist/ · contact/
+│  │  │  ├─ page.tsx                   # Home
+│  │  │  ├─ products/ · platform/ (How it works) · partners/ · about/ · waitlist/ · contact/
+│  │  │  └─ blog/ · blog/[slug]/       # Index + statically generated posts
 │  │  │
 │  │  ├─ (auth)/                       # Auth pages (no auth required)
 │  │  │  ├─ layout.tsx                 # Centered card layout
@@ -103,13 +105,21 @@ xylont/
 │  ├─ components/
 │  │  ├─ ui/                          # Button, Card, Input, Badge
 │  │  ├─ layout/                      # site-header, site-footer, dashboard-sidebar, dashboard-topbar
-│  │  ├─ marketing/                   # hero-section, feature-grid, waitlist-form, trust-signals, contact-form
+│  │  ├─ marketing/                   # hero-section, level-explorer, feature-grid, change-pipeline, product-list, research-findings, cta-section, page-header, waitlist-form, contact-form
+│  │  ├─ blog/                        # markdown, post-card, job-analysis-explorer (interactive embed)
 │  │  └─ auth/                        # login-form, signup-form
 │  │
 │  ├─ lib/
 │  │  ├─ utils.ts                     # cn() helper (clsx + tailwind-merge)
 │  │  ├─ db.ts                        # Dual-driver singleton (pg Pool | Neon HTTP)
+│  │  ├─ blog.ts                      # Post registry (POSTS), Markdown loading, [[embed]] markers
+│  │  ├─ job-analysis.ts              # Pure logic for the job-postings explorer
 │  │  └─ constants.ts                 # SITE, NAV_LINKS, WAITLIST_STATUS
+│  │
+│  ├─ content/
+│  │  ├─ products.ts                  # PRODUCTS, ROADMAP
+│  │  └─ blog/                        # <slug>.md per post; data/ holds generated datasets
+│  │                                  # To publish: add <slug>.md here and an entry in POSTS (src/lib/blog.ts)
 │  │
 │  └─ types/
 │     ├─ index.ts                     # UserRole enum, WaitlistEntry

@@ -5,52 +5,39 @@ import PlatformPage from "./page";
 describe("PlatformPage", () => {
   it("renders the main heading", () => {
     render(<PlatformPage />);
-    expect(
-      screen.getByRole("heading", { level: 1, name: "The Platform" })
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "How it works" })).toBeInTheDocument();
   });
 
-  it("renders a platform description", () => {
+  it("explains levels, the change path, provenance and safeguards", () => {
     render(<PlatformPage />);
-    expect(screen.getAllByText(/multi-agent/i).length).toBeGreaterThanOrEqual(1);
+    for (const name of [
+      "Levels set the grain. Perspectives set what you see.",
+      "In the first product, every change takes the same path",
+      "Every fact carries its origin",
+      "Designed to be trusted with your code",
+    ]) {
+      expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
+    }
   });
 
-  it("renders at least 3 capability sections", () => {
+  it("lists the four levels and six origins of a fact in tables", () => {
     render(<PlatformPage />);
-    const subheadings = screen.getAllByRole("heading", { level: 2 });
-    expect(subheadings.length).toBeGreaterThanOrEqual(3);
+    const [levels, provenance] = screen.getAllByRole("table");
+    expect(levels.querySelectorAll("tbody tr")).toHaveLength(4);
+    expect(provenance.querySelectorAll("tbody tr")).toHaveLength(6);
+    expect(screen.getByText("A hypothesis until you confirm it")).toBeInTheDocument();
   });
 
-  it("renders an Observability section", () => {
+  it("marks the inferred level differently from parsed ones", () => {
     render(<PlatformPage />);
-    expect(screen.getByText(/Observability/i)).toBeInTheDocument();
+    expect(screen.getByText("Inferred or authored by you").className).toContain("border-dashed");
+    expect(screen.getAllByText("Parsed from source")[0].className).toContain("border-solid");
   });
 
-  it("renders an Explainability section", () => {
+  it("renders six safeguards and a waitlist call to action", () => {
     render(<PlatformPage />);
-    expect(
-      screen.getByText(/Explainable AI Engine/i)
-    ).toBeInTheDocument();
-  });
-
-  it("renders a Safety & Compliance section", () => {
-    render(<PlatformPage />);
-    expect(screen.getByText(/Safety|Compliance/i)).toBeInTheDocument();
-  });
-
-  it("renders a waitlist CTA at the bottom", () => {
-    render(<PlatformPage />);
-    const ctaLink = screen.getByRole("link", { name: /waitlist/i });
-    expect(ctaLink).toBeInTheDocument();
-    expect(ctaLink).toHaveAttribute("href", "/waitlist");
-  });
-
-  it("has responsive layout classes", () => {
-    render(<PlatformPage />);
-    // The page root div has layout classes
-    const container = document.querySelector("body > div > div");
-    expect(container).toBeInTheDocument();
-    expect(container!.className).toContain("mx-auto");
-    expect(container!.className).toContain("max-w-");
+    expect(screen.getByRole("heading", { level: 3, name: "Sandboxed execution" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "An audit log" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Join the waitlist" })).toHaveAttribute("href", "/waitlist");
   });
 });

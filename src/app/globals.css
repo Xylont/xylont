@@ -3,54 +3,124 @@
 /* ── Light mode (default) ─────────────────────────────── */
 :root {
   --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f8fafc;
-  --color-text-primary: #0f172a;
-  --color-text-muted: #64748b;
-  --color-accent: #7c3aed; /* Deep violet — techy, premium */
-  --color-accent-hover: #6d28d9;
-  --color-border: #e2e8f0;
+  --color-bg-secondary: #f5f6fa;
+  --color-text-primary: #10142a;
+  --color-text-muted: #565d75;
+  --color-accent: #6d32e0; /* Xylont violet */
+  --color-accent-hover: #5a24c4;
+  --color-accent-contrast: #ffffff; /* text on accent fills */
+  --color-accent-soft: #f1ebfe; /* tinted surfaces, selected states */
+  --color-border: #dfe2ec;
+  --color-border-strong: #b9bfd1;
   --color-card-bg: #ffffff;
-  --color-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --color-card-shadow: 0 1px 2px rgba(16, 20, 42, 0.06);
+  --color-success: #0f7a4a;
+  --color-inferred: #a85a00; /* facts that are hypotheses, not evidence */
+  --color-code-bg: #10142a;
+  --color-code-text: #e6e8f2;
+  --color-code-muted: #8f97b3;
+  --color-chart-primary: #6d32e0;
+  --color-chart-neutral: #858ca3;
+  --color-chart-track: #e9ebf2;
+  --color-canvas-dot: #d3d7e4;
 }
 
 /* ── Dark mode (.dark class or prefers-color-scheme) ──── */
 .dark {
-  --color-bg-primary: #0b0f19;
-  --color-bg-secondary: #131927;
-  --color-text-primary: #f1f5f9;
-  --color-text-muted: #94a3b8;
-  --color-accent: #a78bfa;
-  --color-accent-hover: #c4b5fd;
-  --color-border: #1e293b;
-  --color-card-bg: #1a1f2e;
-  --color-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --color-bg-primary: #0c0f1c;
+  --color-bg-secondary: #131729;
+  --color-text-primary: #eef0f8;
+  --color-text-muted: #a2a9c0;
+  --color-accent: #a98bfa;
+  --color-accent-hover: #c0aafc;
+  --color-accent-contrast: #140a33;
+  --color-accent-soft: #231a47;
+  --color-border: #262c44;
+  --color-border-strong: #454d6b;
+  --color-card-bg: #161b2f;
+  --color-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --color-success: #4fd198;
+  --color-inferred: #f0a94a;
+  --color-code-bg: #090b15;
+  --color-code-text: #e6e8f2;
+  --color-code-muted: #8f97b3;
+  --color-chart-primary: #9274f2;
+  --color-chart-neutral: #6b7391;
+  --color-chart-track: #232943;
+  --color-canvas-dot: #2a3050;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --color-bg-primary: #0b0f19;
-    --color-bg-secondary: #131927;
-    --color-text-primary: #f1f5f9;
-    --color-text-muted: #94a3b8;
-    --color-accent: #a78bfa;
-    --color-accent-hover: #c4b5fd;
-    --color-border: #1e293b;
-    --color-card-bg: #1a1f2e;
-    --color-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --color-bg-primary: #0c0f1c;
+    --color-bg-secondary: #131729;
+    --color-text-primary: #eef0f8;
+    --color-text-muted: #a2a9c0;
+    --color-accent: #a98bfa;
+    --color-accent-hover: #c0aafc;
+    --color-accent-contrast: #140a33;
+    --color-accent-soft: #231a47;
+    --color-border: #262c44;
+    --color-border-strong: #454d6b;
+    --color-card-bg: #161b2f;
+    --color-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --color-success: #4fd198;
+    --color-inferred: #f0a94a;
+    --color-code-bg: #090b15;
+    --color-code-text: #e6e8f2;
+    --color-code-muted: #8f97b3;
+    --color-chart-primary: #9274f2;
+    --color-chart-neutral: #6b7391;
+    --color-chart-track: #232943;
+    --color-canvas-dot: #2a3050;
   }
 }
 
 /* ── Theme tokens ─────────────────────────────────────── */
 @theme inline {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
   --color-background: var(--color-bg-primary);
   --color-foreground: var(--color-text-primary);
 }
 
 /* ── Base ─────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* The dotted canvas behind graph views, as in the product. */
+.canvas-dots {
+  background-image: radial-gradient(var(--color-canvas-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

@@ -1,67 +1,53 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { NAV_LINKS } from "@/lib/constants";
 import { SiteHeader } from "./site-header";
 
 describe("SiteHeader", () => {
   it("renders the site name as a link to home", () => {
     render(<SiteHeader />);
-    const homeLink = screen.getByRole("link", { name: "Xylont" });
-    expect(homeLink).toBeInTheDocument();
-    expect(homeLink).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Xylont" })).toHaveAttribute("href", "/");
   });
 
   it("renders all marketing navigation links", () => {
     render(<SiteHeader />);
-    const nav = screen.getByRole("navigation");
-    expect(nav).toBeInTheDocument();
-
-    expect(screen.getByRole("link", { name: "Platform" })).toHaveAttribute(
-      "href",
-      "/platform"
-    );
-    expect(screen.getByRole("link", { name: "About" })).toHaveAttribute(
-      "href",
-      "/about"
-    );
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
-      "href",
-      "/contact"
-    );
+    expect(NAV_LINKS.marketing.map((link) => link.label)).toEqual([
+      "Products",
+      "How it works",
+      "Blog",
+      "Partners",
+      "About",
+    ]);
+    for (const link of NAV_LINKS.marketing) {
+      expect(screen.getByRole("link", { name: link.label })).toHaveAttribute("href", link.href);
+    }
   });
 
-  it("hides navigation on mobile", () => {
+  it("hides the main navigation on mobile and offers a menu button instead", () => {
     render(<SiteHeader />);
-    const nav = screen.getByRole("navigation");
+    const nav = screen.getByRole("navigation", { name: "Main" });
     expect(nav.className).toContain("hidden");
     expect(nav.className).toMatch(/md:flex/);
+    expect(screen.getByRole("button", { name: "Open menu" })).toBeInTheDocument();
   });
 
-  it("renders a Sign In link pointing to /login", () => {
+  it("does not link to a sign-in page that does not exist", () => {
     render(<SiteHeader />);
-    const signInLink = screen.getByRole("link", { name: "Sign In" });
-    expect(signInLink).toBeInTheDocument();
-    expect(signInLink).toHaveAttribute("href", "/login");
+    expect(screen.queryByRole("link", { name: /sign in/i })).not.toBeInTheDocument();
   });
 
-  it("renders a Join Waitlist link pointing to /waitlist", () => {
+  it("renders contact and waitlist links", () => {
     render(<SiteHeader />);
-    const ctaLink = screen.getByRole("link", { name: "Join Waitlist" });
-    expect(ctaLink).toBeInTheDocument();
-    expect(ctaLink).toHaveAttribute("href", "/waitlist");
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
+    expect(screen.getByRole("link", { name: "Join waitlist" })).toHaveAttribute("href", "/waitlist");
   });
 
-  it("has sticky positioning classes on the header", () => {
+  it("is sticky with a border and backdrop blur", () => {
     render(<SiteHeader />);
     const header = document.querySelector("header");
-    expect(header).toBeInTheDocument();
     expect(header!.className).toContain("sticky");
     expect(header!.className).toContain("top-0");
     expect(header!.className).toContain("z-50");
-  });
-
-  it("has border and backdrop blur on the header", () => {
-    render(<SiteHeader />);
-    const header = document.querySelector("header");
     expect(header!.className).toContain("border-b");
     expect(header!.className).toContain("backdrop-blur");
   });

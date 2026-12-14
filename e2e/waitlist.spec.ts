@@ -5,7 +5,7 @@ test("waitlist page renders form and supporting content", async ({ page }) => {
 
   // Page heading
   await expect(
-    page.getByRole("heading", { level: 1, name: "Join the Waitlist" })
+    page.getByRole("heading", { level: 1, name: "Join the waitlist" })
   ).toBeVisible();
 
   // Form fields (scoped to the main content — avoid header overlap)

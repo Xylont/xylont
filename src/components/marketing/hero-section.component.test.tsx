@@ -3,59 +3,33 @@ import { render, screen } from "@testing-library/react";
 import { HeroSection } from "./hero-section";
 
 describe("HeroSection", () => {
-  it("renders the site tagline as an h1 heading", () => {
+  it("renders the headline as the only h1", () => {
     render(<HeroSection />);
-    const heading = screen.getByRole("heading", { level: 1 });
-    expect(heading).toBeInTheDocument();
-    expect(heading.textContent).toContain("Explainable AI");
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Observability that explains itself."
+    );
   });
 
-  it("renders the site description", () => {
+  it("explains what the product does", () => {
     render(<HeroSection />);
-    expect(screen.getByText(/category-defining/i)).toBeInTheDocument();
+    expect(screen.getByText(/AI-powered observability systems/i)).toBeInTheDocument();
+    expect(screen.getByText(/first product, a visual engineering environment/i)).toBeInTheDocument();
   });
 
-  it("renders a Join the Waitlist CTA linking to /waitlist", () => {
+  it("renders both calls to action", () => {
     render(<HeroSection />);
-    const cta = screen.getByRole("link", { name: "Join the Waitlist" });
-    expect(cta).toBeInTheDocument();
-    expect(cta).toHaveAttribute("href", "/waitlist");
+    expect(screen.getByRole("link", { name: "Join the waitlist" })).toHaveAttribute("href", "/waitlist");
+    expect(screen.getByRole("link", { name: "See the first product" })).toHaveAttribute("href", "/products");
   });
 
-  it("renders a Learn More CTA linking to /platform", () => {
+  it("is honest about stage", () => {
     render(<HeroSection />);
-    const cta = screen.getByRole("link", { name: "Learn More" });
-    expect(cta).toBeInTheDocument();
-    expect(cta).toHaveAttribute("href", "/platform");
+    expect(screen.getByText(/The first product is at MVP stage/)).toBeInTheDocument();
   });
 
-  it("has responsive heading text classes", () => {
+  it("includes the interactive level explorer", () => {
     render(<HeroSection />);
-    const heading = screen.getByRole("heading", { level: 1 });
-    expect(heading.className).toContain("text-5xl");
-    expect(heading.className).toMatch(/sm:text-6xl/);
-  });
-
-  it("uses muted text color for the description", () => {
-    render(<HeroSection />);
-    const description = document.querySelector("section > p");
-    expect(description).toBeInTheDocument();
-    expect(description!.className).toContain("text-[var(--color-text-muted)]");
-  });
-
-  it("has centered text layout", () => {
-    render(<HeroSection />);
-    const section = document.querySelector("section");
-    expect(section).toBeInTheDocument();
-    expect(section!.className).toContain("text-center");
-    expect(section!.className).toContain("items-center");
-  });
-
-  it("has responsive CTA button layout", () => {
-    render(<HeroSection />);
-    const ctaContainer = document.querySelector("section > div:last-child");
-    expect(ctaContainer).toBeInTheDocument();
-    expect(ctaContainer!.className).toContain("flex-col");
-    expect(ctaContainer!.className).toMatch(/sm:flex-row/);
+    expect(screen.getByRole("group", { name: "Level of abstraction" })).toBeInTheDocument();
   });
 });

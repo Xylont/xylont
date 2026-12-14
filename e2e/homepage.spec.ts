@@ -3,44 +3,71 @@ import { test, expect } from "@playwright/test";
 test("homepage loads and displays all sections", async ({ page }) => {
   await page.goto("/");
 
-  // HeroSection — tagline as main heading
-  await expect(
-    page.getByRole("heading", { level: 1 })
-  ).toContainText("Explainable AI");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Observability that explains itself."
+  );
 
-  // FeatureGrid — heading visible
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Why Xylont?" })
-  ).toBeVisible();
+  const main = page.getByRole("main");
+  for (const name of [
+    "Explainable by construction",
+    "Why we are starting with software",
+    "The first product: a visual software engineering environment",
+    "In the first product, every change takes the same path",
+    "Products",
+    "From the blog",
+  ]) {
+    await expect(main.getByRole("heading", { level: 2, name })).toBeVisible();
+  }
 
-  // FeatureGrid — 6 feature cards (h3 headings)
-  const featureHeadings = page.getByRole("heading", { level: 3 });
-  await expect(featureHeadings).toHaveCount(6);
+  // Shared shell
+  await expect(page.getByRole("banner")).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+});
 
-  // TrustSignals section
-  await expect(page.getByText("Trusted by AI Teams")).toBeVisible();
+test("the level explorer keeps the selected entity across levels", async ({ page }) => {
+  await page.goto("/");
 
-  // Waitlist CTA section at the bottom
-  await expect(
-    page.getByText("Ready to Transform Your AI Observability?")
-  ).toBeVisible();
+  const levels = page.getByRole("group", { name: "Level of abstraction" });
+  const selected = page.getByText("function:billing.invoice.Invoice.total");
+  await expect(selected).toBeVisible();
+
+  await levels.getByRole("button", { name: "Modules" }).click();
+  await expect(page.getByRole("button", { name: /billing\.invoice/ })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+
+  await levels.getByRole("button", { name: "Source" }).click();
+  await expect(page.getByText("billing/invoice.py")).toBeVisible();
+  await expect(selected).toBeVisible();
 });
 
 test("homepage CTAs navigate correctly", async ({ page }) => {
   await page.goto("/");
+  const main = page.getByRole("main");
 
-  // Hero Join Waitlist CTA
-  const waitlistLinks = page.getByRole("link", { name: "Join the Waitlist" });
-  await expect(waitlistLinks.first()).toHaveAttribute("href", "/waitlist");
+  await expect(main.getByRole("link", { name: "Join the waitlist" }).first()).toHaveAttribute(
+    "href",
+    "/waitlist"
+  );
 
-  // Hero Learn More CTA
-  const learnMore = page.getByRole("link", { name: "Learn More" });
-  await expect(learnMore).toHaveAttribute("href", "/platform");
+  await main.getByRole("link", { name: "See the first product" }).click();
+  await expect(page).toHaveURL("/products");
+  await expect(page.getByRole("heading", { level: 1, name: "Products" })).toBeVisible();
+});
 
-  // Clicking Learn More navigates to /platform
-  await learnMore.click();
-  await expect(page).toHaveURL("/platform");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "The Platform" })
-  ).toBeVisible();
+test("main navigation reaches every section of the site", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+
+  for (const [label, url, heading] of [
+    ["Products", "/products", "Products"],
+    ["Blog", "/blog", "Blog"],
+    ["Partners", "/partners", "Partners"],
+    ["About", "/about", "About Xylont"],
+  ]) {
+    await nav.getByRole("link", { name: label }).click();
+    await expect(page).toHaveURL(url);
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+  }
 });

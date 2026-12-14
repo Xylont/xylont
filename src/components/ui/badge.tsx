@@ -14,7 +14,7 @@ export function Badge({ variant = "default", className, children }: BadgeProps) 
         {
           "bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)]":
             variant === "default",
-          "bg-[var(--color-accent)] text-white": variant === "accent",
+          "bg-[var(--color-accent)] text-[var(--color-accent-contrast)]": variant === "accent",
           "border border-[var(--color-border)] text-[var(--color-text-muted)]":
             variant === "outline",
         },

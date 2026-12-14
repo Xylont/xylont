@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
+import { SITE } from "@/lib/constants";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,18 +8,31 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Xylont — Explainable AI & Multi-Agent Observability",
-    template: "%s | Xylont",
+    default: `${SITE.name} | ${SITE.tagline}`,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    "Xylont is a category-defining Explainable AI (XAI) and Multi-Agent Observability Platform, based in Cambridge, UK.",
+  description: SITE.description,
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: `${SITE.name} | ${SITE.tagline}`,
+    description: SITE.description,
+    url: SITE.url,
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary",
+    title: `${SITE.name} | ${SITE.tagline}`,
+    description: SITE.description,
+  },
 };
 
 export default function RootLayout({
@@ -28,9 +42,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      lang="en-GB"
+      className={`${geistSans.variable} ${jetBrainsMono.variable} antialiased`}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
     >
       <body className="min-h-screen flex flex-col bg-[var(--color-bg-primary)] text-[var(--color-text-primary)]">
         {children}

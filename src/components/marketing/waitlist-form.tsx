@@ -14,7 +14,7 @@ export function WaitlistForm() {
 
   if (submitted) {
     return (
-      <p className="text-center text-lg font-medium text-green-600">
+      <p className="text-center text-lg font-medium text-[var(--color-success)]">
         You are on the list! We will be in touch.
       </p>
     );

@@ -14,7 +14,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <p className="text-center text-lg font-medium text-green-600">
+      <p className="text-center text-lg font-medium text-[var(--color-success)]">
         Thank you for your message. We will be in touch shortly.
       </p>
     );
