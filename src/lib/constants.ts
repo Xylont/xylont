@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "AI-powered explainable observability",
   description:
     "Xylont builds professional, AI-powered observability systems that explain what a complex system is doing and why, with every claim tied to its evidence. The first product, now at MVP stage, is a visual environment for understanding and changing codebases.",
-  url: "https://xylont.com",
+  url: "https://www.xylont.com",
   location: "Cambridge, United Kingdom",
   email: "info@xylont.com",
   github: "https://github.com/Xylont",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getAllPosts } from "@/lib/blog";
@@ -9,6 +10,10 @@ import { ChangePipeline } from "@/components/marketing/change-pipeline";
 import { ProductList } from "@/components/marketing/product-list";
 import { CtaSection } from "@/components/marketing/cta-section";
 import { PostCard } from "@/components/blog/post-card";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const [latest] = getAllPosts();
